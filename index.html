@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patagonia's Peak Quest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="title-card">
+            <pre class="ascii-title">
+╔═══════════════════════════════════════╗
+║   PATAGONIA'S PEAK QUEST             ║
+║                                       ║
+║        /\                             ║
+║       /  \                            ║
+║      /    \                           ║
+║     /______\                          ║
+║                                       ║
+╚═══════════════════════════════════════╝
+            </pre>
+            <div class="start-form">
+                <label for="player-name">Enter Your Name, Explorer:</label>
+                <input type="text" id="player-name" maxlength="20" placeholder="Your name">
+                <button id="start-btn">Begin Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Stats Panel -->
+            <div class="stats-panel">
+                <h2 id="player-display">Explorer</h2>
+                <div class="stat-group">
+                    <div class="stat">
+                        <span class="stat-label">Health:</span>
+                        <div class="stat-bar">
+                            <div id="health-bar" class="bar-fill"></div>
+                        </div>
+                        <span id="health-value">100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Fatigue:</span>
+                        <div class="stat-bar">
+                            <div id="fatigue-bar" class="bar-fill"></div>
+                        </div>
+                        <span id="fatigue-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Hydration:</span>
+                        <div class="stat-bar">
+                            <div id="hydration-bar" class="bar-fill"></div>
+                        </div>
+                        <span id="hydration-value">100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Nutrition:</span>
+                        <div class="stat-bar">
+                            <div id="nutrition-bar" class="bar-fill"></div>
+                        </div>
+                        <span id="nutrition-value">100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Warmth:</span>
+                        <div class="stat-bar">
+                            <div id="warmth-bar" class="bar-fill"></div>
+                        </div>
+                        <span id="warmth-value">100</span>
+                    </div>
+                </div>
+
+                <div class="score-panel">
+                    <h3>Journey Stats</h3>
+                    <p>Day: <span id="day-count">1</span></p>
+                    <p>Time: <span id="time-block">Morning</span></p>
+                    <p>Score: <span id="score">0</span></p>
+                    <p>Distance: <span id="distance">0</span> km</p>
+                    <p>Biome: <span id="biome">Coastal</span></p>
+                </div>
+
+                <div class="controls-info">
+                    <h3>Controls</h3>
+                    <p>Arrow Keys or WASD</p>
+                    <p>Vim: h/j/k/l</p>
+                    <p>F - Forage</p>
+                    <p>R - Rest</p>
+                    <p>C - Camp</p>
+                    <p>I - Inventory</p>
+                </div>
+            </div>
+
+            <!-- Game View -->
+            <div class="game-view">
+                <canvas id="game-canvas"></canvas>
+                <div id="message-log" class="message-log"></div>
+
+                <!-- Action Buttons -->
+                <div class="action-panel">
+                    <button class="action-btn" data-action="forage">🌿 Forage (F)</button>
+                    <button class="action-btn" data-action="rest">💤 Rest (R)</button>
+                    <button class="action-btn" data-action="camp">⛺ Camp (C)</button>
+                    <button class="action-btn" data-action="inventory">🎒 Inventory (I)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Panel Modal -->
+    <div id="instructions-panel" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-instructions">✕</button>
+            <h2>How to Play Patagonia's Peak Quest</h2>
+
+            <section class="instructions-section">
+                <h3>🎮 Movement Controls</h3>
+                <ul>
+                    <li><strong>Arrow Keys:</strong> ↑ ↓ ← → to move</li>
+                    <li><strong>WASD:</strong> W (up), A (left), S (down), D (right)</li>
+                    <li><strong>Vim Keys:</strong> K (up), H (left), J (down), L (right)</li>
+                </ul>
+            </section>
+
+            <section class="instructions-section">
+                <h3>⚡ Actions</h3>
+                <ul>
+                    <li><strong>F:</strong> Forage for resources at * tiles</li>
+                    <li><strong>R:</strong> Rest to reduce fatigue</li>
+                    <li><strong>C:</strong> Set up camp (evening/night only)</li>
+                    <li><strong>I:</strong> View inventory</li>
+                    <li><strong>E:</strong> Drink water from inventory</li>
+                    <li><strong>Q:</strong> Eat food from inventory</li>
+                    <li><strong>X:</strong> Drink from nearby water source (~)</li>
+                    <li><strong>Space:</strong> Attack adjacent enemies</li>
+                    <li><strong>Shift+H:</strong> Toggle this help panel</li>
+                </ul>
+            </section>
+
+            <section class="instructions-section">
+                <h3>💚 Survival Mechanics</h3>
+                <ul>
+                    <li><strong>Health:</strong> Your life force - don't let it reach zero!</li>
+                    <li><strong>Fatigue:</strong> Increases with activity - rest to recover</li>
+                    <li><strong>Hydration:</strong> Drink water regularly to stay hydrated</li>
+                    <li><strong>Nutrition:</strong> Eat food to maintain energy</li>
+                    <li><strong>Warmth:</strong> Stay warm, especially at night</li>
+                </ul>
+            </section>
+
+            <section class="instructions-section">
+                <h3>🎯 Objectives</h3>
+                <ul>
+                    <li>Explore the diverse biomes of Patagonia</li>
+                    <li>Manage your resources and survive as long as possible</li>
+                    <li>Forage for supplies and maintain your stats</li>
+                    <li>Defend yourself against hostile wildlife</li>
+                    <li>Earn points and increase your distance traveled</li>
+                </ul>
+            </section>
+
+            <p class="instructions-footer">Press Shift+H or click outside to close</p>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+
+</html>
